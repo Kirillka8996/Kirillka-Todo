@@ -27,6 +27,9 @@ export const todoSlice = createSlice({
                 todo.id === id ? {...todo, isCompleted: !todo.isCompleted} : todo
             );
         },
+        clearTodos: (state) => {
+            state.todos = []
+        },
         updateTodoTitle: (
             state: TodoState,
             action: PayloadAction<{ id: number; title: string }>
@@ -39,7 +42,7 @@ export const todoSlice = createSlice({
     },
 });
 
-export const {addTodo, removeTodo, toggleTodo, updateTodoTitle} =
+export const {addTodo, removeTodo, toggleTodo, updateTodoTitle, clearTodos} =
     todoSlice.actions;
 
 export const selectTodos = (state: { todo: TodoState }): TodoState["todos"] =>

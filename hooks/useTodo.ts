@@ -1,13 +1,13 @@
-import { Todo } from "@/types/todo";
-import { useAppDispatch, useAppSelector } from "@/store";
-import { addTodo, removeTodo, selectTodos, toggleTodo, updateTodoTitle } from "@/store/slices/todoSlice";
+import {Todo} from "@/types/todo";
+import {useAppDispatch, useAppSelector} from "@/store";
+import {addTodo, clearTodos, removeTodo, selectTodos, toggleTodo, updateTodoTitle} from "@/store/slices/todoSlice";
 
 const useTodo = () => {
     const todos = useAppSelector(selectTodos);
     const dispatch = useAppDispatch();
 
     const onAddTodo = (title: Todo["title"]) => {
-        dispatch(addTodo({ id: Number(new Date()), title, isCompleted: false }));
+        dispatch(addTodo({id: Number(new Date()), title, isCompleted: false}));
     };
 
     const onDeleteTodo = (id: Todo["id"]) => {
@@ -19,9 +19,12 @@ const useTodo = () => {
     };
 
     const onUpdateTodoTitle = (id: Todo["id"], title: Todo["title"]) => {
-        dispatch(updateTodoTitle({ id, title }));
+        dispatch(updateTodoTitle({id, title}));
     };
 
+    const deleteAllTodos = () => {
+        dispatch(clearTodos());
+    };
     const completedTodos = todos.filter((todo) => todo.isCompleted);
 
     return {
@@ -29,6 +32,7 @@ const useTodo = () => {
         onDeleteTodo,
         onCheckTodo,
         onUpdateTodoTitle,
+        deleteAllTodos,
         todos,
         completedTodos,
     };
