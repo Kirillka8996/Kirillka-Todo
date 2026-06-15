@@ -1,12 +1,76 @@
 import {StyledText} from "@/components/StyledText";
+import {StyleSheet, Vibration, View} from 'react-native';
+import {COLORS} from "@/constants/ui";
+import {StyledButton} from "@/components/StyledButton";
+import {StyledCheckbox} from "@/components/StyledCheckbox";
+import {Todo} from "@/types/todo";
+import {useState} from "react";
+import {EditTodoModal} from "@/layout/Modals/EditTodoModal/index";
+import {DeleteTodoModal} from "@/layout/Modals/DeleteTodoModal";
 
-type TodoItemProps = {
-    title: string;
-    isCompleted: boolean;
+type TodoItemProps = Todo & {
+    onCheck: (id: Todo['id']) => void,
+    onDelete: (id: Todo['id']) => void,
+    onUpdateTitle: (id: Todo['id'], title: Todo['title']) => void
 }
 
-const TodoItem = ({title, isCompleted}: TodoItemProps) => {
-    return <StyledText>{title}</StyledText>
+const TodoItem = ({id, title, isCompleted, onUpdateTitle, onDelete, onCheck}: TodoItemProps) => {
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+    const onPressCheck = () => {
+        onCheck((id))
+    }
+    const onPressDelete = () => {
+        setIsDeleteModalOpen(true)
+    }
+    const onConfirmDeleteTodo = () => {
+        onDelete(id)
+        Vibration.vibrate(50)
+    }
+    return (
+        <View style={styles.container}>
+            <View style={styles.checkTitleContainer}>
+                <StyledCheckbox checked={isCompleted} onCheck={onPressCheck}/>
+                <StyledText style={isCompleted ? styles.lineThrough : ''}>{title}</StyledText>
+            </View>
+            <View style={styles.controlsContainer}>
+                <StyledButton icon="pencil" size="small" onPress={() => setIsEditModalOpen(true)}/>
+                <EditTodoModal isOpen={isEditModalOpen}
+                               onClose={() => setIsEditModalOpen(false)}
+                               onUpdate={(title: string) => onUpdateTitle(id, title)}
+                               title={title}/>
+                <DeleteTodoModal isOpen={isDeleteModalOpen} onClose={()=> setIsDeleteModalOpen(false)} onDelete={onConfirmDeleteTodo} />
+                <StyledButton icon={"trash"} size="small" variant="danger" onPress={onPressDelete}/>
+            </View>
+        </View>
+    )
 }
+
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: 15,
+        marginVertical: 15,
+        backgroundColor: COLORS.SECONDARY_BACKGROUND,
+
+    },
+    lineThrough: {
+        textDecorationLine: 'line-through',
+    },
+    controlsContainer: {
+        flexDirection: 'row',
+        gap: 5
+    },
+    checkTitleContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10
+    }
+
+});
+
 
 export default TodoItem;

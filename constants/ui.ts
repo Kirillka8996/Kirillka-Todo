@@ -1,0 +1,10 @@
+export const COLORS = {
+    PRIMARY_BACKGROUND: "#131519",
+    SECONDARY_BACKGROUND: "#1f1f21",
+    PRIMARY_TEXT: "#ffffff",
+    PRIMARY_ACTIVE_BUTTON: "#005bf0",
+    PRIMARY_RED: "#c83135",
+    SUCCESS: "#4caf50",
+    PRIMARY_BORDER: "#808080",
+    PLACEHOLDER: "rgba(255,255,255,0.3)",
+}

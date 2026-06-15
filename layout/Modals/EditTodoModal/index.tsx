@@ -1,7 +1,6 @@
 import {View} from "react-native";
 import {StyleSheet} from 'react-native';
 import React, {useEffect, useState} from "react";
-import {COLORS} from "@/constants/ui";
 import {Todo} from "@/types/todo";
 import {StyledModal} from "@/components/StyledModal";
 import {StyledText} from "@/components/StyledText";
@@ -14,7 +13,7 @@ type EditTodoModalProps = {
     onUpdate: (title: string) => void
     title: Todo['title']
 }
-export const Index = ({isOpen, title, onClose, onUpdate}: EditTodoModalProps) => {
+export const EditTodoModal = ({isOpen, title, onClose, onUpdate}: EditTodoModalProps) => {
     const [updatedTitle, setUpdatedTitle] = useState(title);
     const [inputError, setInputError] = useState(false);
 
