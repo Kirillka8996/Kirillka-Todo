@@ -1,5 +1,5 @@
 import {Todo} from "@/types/todo";
-import {FlatList, View} from "react-native";
+import {FlatList, Text, View} from "react-native";
 import TodoItem from "@/layout/TodoItem";
 
 type TodoListProps = {
@@ -16,23 +16,21 @@ export const TodoList = ({
                              onUpdateTodoTitle
                          }: TodoListProps) => {
     return (
+        <FlatList data={todos}
+                  keyExtractor={(todo) => todo.id.toString()}
+                  renderItem={({item}) => (
+                      <TodoItem
+                          id={item.id}
+                          title={item.title}
+                          isCompleted={item.isCompleted}
+                          onCheck={onCheckTodo}
+                          onDelete={onDeleteTodo}
+                          onUpdateTitle={onUpdateTodoTitle}
+                      />)
+                  }
+                  ListEmptyComponent={<Text>Нет заданий</Text>}
 
-        <View>
-            <FlatList data={todos}
-                      keyExtractor={(todo) => todo.id.toString()}
-                      renderItem={({item}) => (
-                          <TodoItem
-                              id={item.id}
-                              title={item.title}
-                              isCompleted={item.isCompleted}
-                              onCheck={onCheckTodo}
-                              onDelete={onDeleteTodo}
-                              onUpdateTitle={onUpdateTodoTitle}
-                          />)
-                      }
-
-            >
-            </FlatList>
-        </View>
+        >
+        </FlatList>
     )
 };
